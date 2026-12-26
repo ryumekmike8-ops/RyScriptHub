@@ -1,105 +1,106 @@
 from pathlib import Path
 
-html = r'''<!DOCTYPE html>
+html = r'''<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ROBLOX LAB — Studio Script Library</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>RyScriptHub — Roblox Creator Hub</title>
 <style>
-:root{--bg:#080b13;--panel:#111827;--panel2:#151f31;--line:#263449;--text:#eef4ff;--muted:#91a2bb;--blue:#5b8cff;--cyan:#48d9e8;--purple:#9b7bff;--green:#4adea2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a2850 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:250px;background:#0b111d;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{font-weight:950;letter-spacing:1.5px;font-size:21px;padding:5px 12px 27px}.brand span{color:var(--cyan)}.navlabel{color:#64748b;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:15px 12px 7px}.nav button{display:flex;gap:12px;align-items:center;width:100%;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#9eacc2;text-align:left;margin:3px 0}.nav button:hover,.nav button.active{background:#18243a;color:white}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:20px;text-align:center}.sidefoot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px}.main{margin-left:250px;width:calc(100% - 250px);padding:26px 34px 60px;max-width:1600px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.crumb{color:var(--muted);font-size:13px}.profile{display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:900}.btn{border:1px solid var(--line);background:#172238;color:white;border-radius:10px;padding:10px 14px;font-weight:700}.btn:hover{border-color:var(--blue);transform:translateY(-1px)}.primary{background:linear-gradient(100deg,#477cff,#785eff);border:0}.ghost{background:transparent}.hero{border:1px solid #2b4267;border-radius:20px;padding:34px;background:linear-gradient(110deg,#172b4b,#172039 58%,#24204b);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:8%;top:-65px;font-size:260px;color:#ffffff09}.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:12px 0;max-width:650px}.hero p{color:#b6c4dc;max-width:600px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 30px}.stat,.card,.panel{background:linear-gradient(145deg,#121d2e,#101827);border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{font-size:24px;display:block}.stat span,.muted{color:var(--muted);font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{position:relative;overflow:hidden;min-height:170px;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#5476b8}.gameicon{font-size:32px;width:56px;height:56px;display:grid;place-items:center;border-radius:15px;background:#1d2c48;margin-bottom:13px}.game h3{margin:0 0 4px}.game p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;border:1px solid #31435e;border-radius:99px;padding:3px 8px;color:#a9bddb;font-size:10px;margin:10px 5px 0 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.search{background:#101a2a;border:1px solid var(--line);border-radius:10px;color:white;padding:11px 13px;min-width:230px;flex:1}.select{background:#101a2a;border:1px solid var(--line);border-radius:10px;color:white;padding:10px}.scriptrow{display:flex;justify-content:space-between;gap:14px;align-items:center}.scriptrow h3{margin:0}.scriptrow p{margin:3px 0;color:var(--muted);font-size:12px}.scriptactions{display:flex;gap:8px;flex-shrink:0}.code{white-space:pre-wrap;overflow:auto;background:#080d16;border:1px solid #263449;border-radius:12px;padding:16px;color:#b9d8ff;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:330px;margin:14px 0}.hidden{display:none!important}.page{display:none}.page.active{display:block}.empty{padding:45px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.profilebox{max-width:600px}.field{display:block;margin:15px 0 6px;color:#b8c6da;font-size:13px}.fieldinput{width:100%;padding:12px;background:#0b1321;border:1px solid var(--line);border-radius:9px;color:white}.notice{border:1px solid #65512b;background:#2b2415;color:#e9d5a5;padding:12px;border-radius:10px;font-size:12px;margin-top:15px}.toast{position:fixed;bottom:22px;right:22px;background:#182b3d;border:1px solid #3b6a78;padding:12px 17px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.2s;z-index:10}.toast.show{opacity:1;transform:none}.footer{margin-top:45px;color:#60718a;font-size:11px;text-align:center}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:22px}}
-@media(max-width:700px){.sidebar{position:static;width:100%;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.shell{display:block}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.main{margin:0;width:100%;padding:17px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:24px}.top{align-items:flex-start}.scriptrow{align-items:flex-start;flex-direction:column}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#080b14;--panel:#101725;--panel2:#141f31;--line:#26354c;--muted:#93a3ba;--white:#f3f7ff;--blue:#648cff;--cyan:#52e2e8;--violet:#a18aff;--green:#50dfa5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 0%,#1d2d55 0,transparent 36%),radial-gradient(ellipse at 5% 45%,#17234a55 0,transparent 32%)}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:#0b111d;border-right:1px solid var(--line);padding:23px 16px;display:flex;flex-direction:column;z-index:10}
+.logo{font:700 21px 'Space Grotesk';letter-spacing:.3px;padding:4px 11px 28px}.logo b{color:var(--cyan)}.logo small{display:block;color:#71839e;font:700 9px 'DM Sans';letter-spacing:2.5px;margin-top:4px}
+.nav-label{font-size:10px;color:#64748b;font-weight:800;letter-spacing:1.8px;padding:14px 12px 7px}
+.nav button{width:100%;border:0;background:transparent;color:#9aabc2;text-align:left;padding:11px 12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center;font-weight:600;transition:.18s}
+.nav button:hover,.nav button.active{background:#192740;color:white}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:13px;background:#101a2a}.online{color:var(--green);font-size:11px;font-weight:800}.side-bottom p{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+.main{margin-left:252px;width:calc(100% - 252px);max-width:1600px;padding:25px 34px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:#eaf2ff}.user{display:flex;align-items:center;gap:10px;font-size:12px;color:#c4d0e2}
+.avatar{height:36px;width:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-weight:800;color:white}
+.btn{border:1px solid var(--line);background:#18243a;color:white;padding:10px 14px;border-radius:10px;font-weight:700;transition:.18s}.btn:hover{border-color:#668cff;transform:translateY(-1px)}.primary{background:linear-gradient(105deg,#4d7fff,#8468ff);border:0}.subtle{background:transparent}
+.page{display:none;animation:appear .25s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;padding:42px;border:1px solid #304a76;border-radius:22px;background:linear-gradient(110deg,#172d50,#17233e 58%,#28204e)}
+.hero:after{content:"✦";position:absolute;right:7%;top:-75px;font-size:300px;color:#fff08;pointer-events:none}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2.1px;font-weight:900}.hero h1{font:700 clamp(34px,4.8vw,56px)/1.04 'Space Grotesk';margin:13px 0;max-width:680px;letter-spacing:-1.5px}.gradient{background:linear-gradient(90deg,#65e4ee,#9a8cff);color:transparent;background-clip:text}.hero p{max-width:590px;color:#b9c7dd;line-height:1.7}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hero-chip{display:inline-flex;gap:7px;align-items:center;margin-top:25px;color:#b9c9df;font-size:11px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0 31px}.stat,.card,.panel{background:linear-gradient(145deg,#121d2e,#0f1725);border:1px solid var(--line);border-radius:15px}.stat{padding:16px 18px}.stat strong{display:block;font:700 25px 'Space Grotesk'}.stat span{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.2px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font:700 21px 'Space Grotesk';margin:4px 0 0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game-card{padding:17px;min-height:188px;transition:.2s;position:relative;overflow:hidden}.game-card:hover{transform:translateY(-4px);border-color:#5879bd;box-shadow:0 12px 35px #0004}.game-icon{height:52px;width:52px;border-radius:15px;background:linear-gradient(145deg,#243b61,#242448);display:grid;place-items:center;font-size:27px;margin-bottom:14px}.game-card h3{font:700 16px 'Space Grotesk';margin:0 0 5px}.game-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.tag{display:inline-block;border:1px solid #344763;border-radius:99px;padding:3px 8px;font-size:9px;color:#b6c9e6;margin:10px 4px 0 0}.game-card .btn{margin-top:12px;padding:7px 10px;font-size:11px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}.search{flex:1;min-width:220px;background:#101a2a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:white;outline:none}.search:focus,.field:focus{border-color:#668cff}.select{background:#101a2a;color:white;border:1px solid var(--line);border-radius:10px;padding:11px}
+.script-card{padding:17px;margin-bottom:12px}.script-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.script-card h3{font:700 15px 'Space Grotesk';margin:0 0 5px}.script-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.55}.actions{display:flex;gap:7px;flex-shrink:0}.actions .btn{padding:8px 10px;font-size:11px}.code{white-space:pre;overflow:auto;background:#080d16;border:1px solid #26364d;border-radius:11px;padding:15px;color:#b9d7ff;font:12px/1.65 ui-monospace,Consolas,monospace;max-height:310px;margin:13px 0 0}.script-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+details summary{color:#a9c4f4;font-size:11px;cursor:pointer;margin-top:13px}.empty{padding:45px 20px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+.profile-panel{max-width:620px;padding:22px}.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}.profile-head .avatar{width:56px;height:56px;font-size:22px}.field-label{display:block;color:#bdcbe0;font-size:12px;margin:15px 0 6px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0b1321;color:white;outline:none}.notice{margin-top:17px;border:1px solid #65512b;background:#292315;color:#e9d6a5;padding:12px;border-radius:10px;font-size:11px;line-height:1.6}
+.footer{text-align:center;color:#62738d;font-size:10px;margin-top:44px;line-height:1.7}.toast{position:fixed;bottom:22px;right:22px;background:#172a3d;border:1px solid #3b7080;padding:12px 17px;border-radius:11px;z-index:20;opacity:0;transform:translateY(8px);transition:.2s;font-size:12px}.toast.show{opacity:1;transform:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:22px}.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px)}}
+@media(max-width:700px){.app{display:block}.sidebar{position:sticky;width:100%;height:auto;padding:10px 12px;inset:0}.logo{padding:3px 6px 10px}.logo small,.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:3px}.nav button{width:auto;white-space:nowrap;padding:9px;font-size:11px}.nav .ico{display:none}.main{margin:0;width:100%;padding:17px}.grid{grid-template-columns:1fr}.hero{padding:26px}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.stat span{font-size:8px}.script-top{flex-direction:column}.topbar{margin-bottom:17px}}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="app">
 <aside class="sidebar">
- <div class="brand">ROBLOX <span>LAB</span></div>
- <div class="navlabel">Workspace</div>
+ <div class="logo">RY<span style="color:var(--cyan)">SCRIPT</span>HUB<small>THE CREATOR NETWORK</small></div>
+ <div class="nav-label">MAIN MENU</div>
  <nav class="nav">
-  <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
-  <button data-page="games"><span class="ico">▦</span>Game library</button>
-  <button data-page="scripts"><span class="ico">⌘</span>Script library</button>
-  <button data-page="saved"><span class="ico">☆</span>My favorites</button>
-  <button data-page="account"><span class="ico">◉</span>My profile</button>
+  <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+  <button data-page="games"><span class="ico">▦</span>Games</button>
+  <button data-page="scripts"><span class="ico">⌘</span>Scripts</button>
+  <button data-page="favorites"><span class="ico">☆</span>Favorites</button>
+  <button data-page="profile"><span class="ico">◉</span>Profile</button>
  </nav>
- <div class="sidefoot"><b style="color:#dce8ff">STUDIO BUILDER</b><br>Resources for creating your own Roblox experiences.<br><br><span style="color:var(--green)">●</span> Local demo mode</div>
+ <div class="side-bottom"><div class="online">● CREATOR HUB ONLINE</div><p>Discover ideas, learn Lua, and build your next Roblox experience.</p></div>
 </aside>
 <main class="main">
- <div class="top"><div class="crumb">ROBLOX LAB <span style="color:#52637e">/</span> <span id="crumb">Overview</span></div><div class="profile"><div class="avatar" id="avatar">G</div><span id="topname">Guest Creator</span></div></div>
-
+ <header class="topbar"><div class="crumb">RY SCRIPTHUB <span style="color:#50617a">/</span> <b id="crumb">HOME</b></div><div class="user"><div class="avatar" id="topAvatar">G</div><span id="topName">Guest Creator</span></div></header>
  <section class="page active" id="home">
-  <div class="hero"><div class="eyebrow">YOUR CREATOR WORKSPACE</div><h1>Build bigger.<br><span style="color:var(--cyan)">Create anything.</span></h1><p>Explore game ideas, discover starter scripts, and organize the tools you use to build your next Roblox experience.</p><div class="hero-actions"><button class="btn primary" onclick="go('games')">Explore game library →</button><button class="btn ghost" onclick="go('scripts')">Browse scripts</button></div></div>
-  <div class="stats"><div class="stat"><strong id="gamecount">12</strong><span>GAME CATEGORIES</span></div><div class="stat"><strong id="scriptcount">8</strong><span>STARTER SCRIPTS</span></div><div class="stat"><strong id="favcount">0</strong><span>SAVED FAVORITES</span></div></div>
-  <div class="sectionhead"><div><div class="eyebrow">PICK YOUR NEXT PROJECT</div><h2>Popular game ideas</h2></div><button class="btn" onclick="go('games')">View all →</button></div>
-  <div class="grid" id="homegames"></div>
+  <div class="hero"><div class="eyebrow">WELCOME TO THE CREATOR NETWORK</div><h1>Your next big game<br>starts <span class="gradient">right here.</span></h1><p>Explore Roblox game genres, find useful Lua starter scripts, and keep your favorite creator resources in one clean workspace.</p><div class="hero-actions"><button class="btn primary" onclick="navigate('games')">Explore games&nbsp; ↗</button><button class="btn" onclick="navigate('scripts')">Browse scripts</button></div><div class="hero-chip"><span class="pulse"></span> BUILT FOR CREATORS &nbsp;·&nbsp; STUDIO RESOURCES</div></div>
+  <div class="stats"><div class="stat"><strong id="gameTotal">12</strong><span>GAME IDEAS</span></div><div class="stat"><strong id="scriptTotal">8</strong><span>STARTER SCRIPTS</span></div><div class="stat"><strong id="favoriteTotal">0</strong><span>YOUR FAVORITES</span></div></div>
+  <div class="section-head"><div><div class="eyebrow">FIND YOUR NEXT PROJECT</div><h2>Featured game genres</h2></div><button class="btn" onclick="navigate('games')">View all →</button></div>
+  <div class="grid" id="featuredGames"></div>
  </section>
-
  <section class="page" id="games">
-  <div class="sectionhead"><div><div class="eyebrow">DISCOVER</div><h2>Game library</h2><div class="muted">Choose a genre to explore ideas and matching starter scripts.</div></div></div>
-  <div class="toolbar"><input class="search" id="gamesearch" placeholder="Search game genres..." oninput="renderGames()"><select class="select" id="gamefilter" onchange="renderGames()"><option value="all">All genres</option><option>Adventure</option><option>Simulator</option><option>Roleplay</option><option>Challenge</option><option>Horror</option><option>Combat</option></select></div>
-  <div class="grid" id="allgames"></div>
+  <div class="section-head"><div><div class="eyebrow">DISCOVER & CREATE</div><h2>Game library</h2><div class="muted">Explore genres and jump to useful starter resources.</div></div></div>
+  <div class="toolbar"><input class="search" id="gameSearch" placeholder="⌕  Search games and genres..." oninput="renderGames()"><select class="select" id="gameCategory" onchange="renderGames()"><option value="all">All categories</option><option>Adventure</option><option>Simulator</option><option>Roleplay</option><option>Challenge</option><option>Horror</option><option>Combat</option></select></div>
+  <div class="grid" id="gameGrid"></div>
  </section>
-
  <section class="page" id="scripts">
-  <div class="sectionhead"><div><div class="eyebrow">ROBLOX STUDIO RESOURCES</div><h2>Script library</h2><div class="muted">Starter code for experiences you own or are authorized to edit.</div></div></div>
-  <div class="toolbar"><input class="search" id="scriptsearch" placeholder="Search scripts..." oninput="renderScripts()"><select class="select" id="scriptfilter" onchange="renderScripts()"><option value="all">All categories</option><option>Obby</option><option>Simulator</option><option>UI</option><option>Horror</option><option>Roleplay</option><option>Core</option></select></div>
-  <div id="scriptlist"></div>
+  <div class="section-head"><div><div class="eyebrow">LEARN • BUILD • CREATE</div><h2>Script library</h2><div class="muted">Useful Roblox Lua examples for experiences you own or are allowed to edit.</div></div></div>
+  <div class="toolbar"><input class="search" id="scriptSearch" placeholder="⌕  Search scripts..." oninput="renderScripts()"><select class="select" id="scriptCategory" onchange="renderScripts()"><option value="all">All categories</option><option>Core</option><option>Obby</option><option>Simulator</option><option>Roleplay</option><option>Horror</option><option>UI</option></select></div>
+  <div id="scriptGrid"></div>
  </section>
-
- <section class="page" id="saved">
-  <div class="sectionhead"><div><div class="eyebrow">YOUR COLLECTION</div><h2>My favorites</h2><div class="muted">Scripts you have saved on this device.</div></div></div>
-  <div id="savedlist"></div>
+ <section class="page" id="favorites">
+  <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h2>Saved favorites</h2><div class="muted">Your saved scripts are kept in this browser.</div></div></div><div id="favoriteGrid"></div>
  </section>
-
- <section class="page" id="account">
-  <div class="sectionhead"><div><div class="eyebrow">CREATOR SETTINGS</div><h2>My profile</h2></div></div>
-  <div class="panel profilebox"><div style="display:flex;gap:15px;align-items:center"><div class="avatar" style="width:58px;height:58px;font-size:23px" id="bigavatar">G</div><div><h3 style="margin:0" id="profilename">Guest Creator</h3><span class="muted">Local demo profile</span></div></div>
-   <label class="field" for="displayname">Display name</label><input class="fieldinput" id="displayname" maxlength="24" placeholder="Enter a creator name">
-   <button class="btn primary" style="margin-top:14px" onclick="saveProfile()">Save profile</button>
-   <div class="notice"><b>About sign-in:</b> This demo saves a display name and favorites only in this browser. It does not collect passwords, send email, or create a real online account. Real sign-in requires a secure authentication service and backend.</div>
+ <section class="page" id="profile">
+  <div class="section-head"><div><div class="eyebrow">YOUR CREATOR SPACE</div><h2>Profile settings</h2></div></div>
+  <div class="panel profile-panel"><div class="profile-head"><div class="avatar" id="largeAvatar">G</div><div><h3 id="profileName" style="font:700 18px 'Space Grotesk';margin:0">Guest Creator</h3><span class="muted">Local creator profile</span></div></div>
+   <label class="field-label" for="displayName">Display name</label><input class="field" id="displayName" maxlength="24" placeholder="Your creator name"><button class="btn primary" style="margin-top:13px" onclick="saveProfile()">Save profile</button>
+   <div class="notice"><b>Demo profile:</b> Your display name and favorites are stored only in this browser. This page does not collect passwords or create a real account. To add real sign-in, connect a secure authentication backend before collecting account credentials.</div>
   </div>
  </section>
- <div class="footer">ROBLOX LAB • Independent fan-made creator resource • Not affiliated with Roblox Corporation.<br>Use scripts only in your own experiences or places where you have permission.</div>
+ <footer class="footer">RY SCRIPTHUB · INDEPENDENT ROBLOX CREATOR RESOURCE<br>Not affiliated with or endorsed by Roblox Corporation. Use code only in experiences you own or have permission to edit.</footer>
 </main>
-</div><div class="toast" id="toast"></div>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-const games=[
- ['🏃','Obby','Challenge','Build obstacle courses with checkpoints, moving platforms, and timed runs.'],
- ['🪙','Simulator','Simulator','Create collection loops, upgrades, pets, and progression systems.'],
- ['🏫','School Roleplay','Roleplay','Design classrooms, interactive doors, schedules, and social spaces.'],
- ['🏙️','City Roleplay','Roleplay','Build a town with homes, shops, vehicles, and jobs.'],
- ['👻','Horror','Horror','Create suspenseful maps, atmosphere, puzzles, and escape objectives.'],
- ['⚔️','Arena Battler','Combat','Make fair player-versus-player arenas and round systems.'],
- ['🏝️','Survival Island','Adventure','Explore an island, gather resources, and build a safe base.'],
- ['🐾','Pet World','Simulator','Create a pet collection and care experience.'],
- ['🚗','Racing','Challenge','Build tracks, lap checkpoints, and race countdowns.'],
- ['🧱','Tycoon','Simulator','Design a build-and-earn tycoon with unlockable stations.'],
- ['🗺️','Adventure Quest','Adventure','Create quests, NPC dialogue, and explorable worlds.'],
- ['🎭','Hangout','Roleplay','Make a social space with emotes, minigames, and custom areas.']
+const gameData=[
+ ['🏃','Obby','Challenge','Obstacle courses, checkpoints, moving platforms, and timed challenges.'],
+ ['🪙','Simulator','Simulator','Collection loops, upgrades, pets, and player progression.'],
+ ['🏫','School Roleplay','Roleplay','Classrooms, interactive doors, school activities, and social spaces.'],
+ ['🏙️','City Roleplay','Roleplay','A living town with homes, shops, vehicles, and jobs.'],
+ ['👻','Horror','Horror','Atmospheric maps, puzzles, suspense, and escape objectives.'],
+ ['⚔️','Arena Battler','Combat','Fair player-versus-player arenas and round-based gameplay.'],
+ ['🏝️','Survival Island','Adventure','Explore an island, gather resources, and build a base.'],
+ ['🐾','Pet World','Simulator','Pet collecting, caring, and progression systems.'],
+ ['🏎️','Racing','Challenge','Race tracks, lap checkpoints, and countdown systems.'],
+ ['🏗️','Tycoon','Simulator','Build-and-earn gameplay with unlockable stations.'],
+ ['🗺️','Adventure Quest','Adventure','Quests, NPC dialogue, and explorable worlds.'],
+ ['🎭','Hangout','Roleplay','A social space with emotes, minigames, and custom areas.']
 ];
-const scripts=[
-{id:'coin',name:'Collectible Coin',cat:'Simulator',desc:'Award a player coins when they touch a collectible part. Place this Script inside the coin Part.',code:`local coin = script.Parent
-local amount = 1
-local collected = false
-
-coin.Touched:Connect(function(hit)
-    if collected then return end
-    local character = hit:FindFirstAncestorOfClass("Model")
-    local player = character and game.Players:GetPlayerFromCharacter(character)
-    if not player then return end
-
-    local leaderstats = player:FindFirstChild("leaderstats")
-    local coins = leaderstats and leaderstats:FindFirstChild("Coins")
-    if not coins then return end
-
-    collected = true
-    coins.Value += amount
-    coin:Destroy()
-end)`},
-{id:'stats',name:'Player Coins Leaderstats',cat:'Core',desc:'Creates a Coins value on each player for your own experience. Put in ServerScriptService.',code:`game.Players.PlayerAdded:Connect(function(player)
+const scriptData=[
+{id:'leaderstats',name:'Player Coins Leaderstats',category:'Core',desc:'Creates a Coins stat for each player. Place this Script in ServerScriptService.',code:`game.Players.PlayerAdded:Connect(function(player)
     local leaderstats = Instance.new("Folder")
     leaderstats.Name = "leaderstats"
     leaderstats.Parent = player
@@ -109,23 +110,39 @@ end)`},
     coins.Value = 0
     coins.Parent = leaderstats
 end)`},
-{id:'checkpoint',name:'Obby Checkpoints',cat:'Obby',desc:'Save the latest touched checkpoint during the current server session. Put in ServerScriptService; create a folder named Checkpoints in Workspace with numbered parts.',code:`local Players = game:GetService("Players")
+{id:'coin',name:'Collectible Coin',category:'Simulator',desc:'Awards coins when a player touches a collectible Part. Place this Script inside the coin Part.',code:`local coin = script.Parent
+local amount = 1
+local collected = false
+
+coin.Touched:Connect(function(hit)
+    if collected then return end
+    local character = hit:FindFirstAncestorOfClass("Model")
+    local player = character and game.Players:GetPlayerFromCharacter(character)
+    if not player then return end
+
+    local stats = player:FindFirstChild("leaderstats")
+    local coins = stats and stats:FindFirstChild("Coins")
+    if not coins then return end
+
+    collected = true
+    coins.Value += amount
+    coin:Destroy()
+end)`},
+{id:'checkpoint',name:'Obby Checkpoints',category:'Obby',desc:'Tracks touched checkpoints for the current server session. Put in ServerScriptService; add numbered Parts inside Workspace.Checkpoints.',code:`local Players = game:GetService("Players")
 local folder = workspace:WaitForChild("Checkpoints")
 local progress = {}
 
-local function connectCheckpoint(part)
-    part.Touched:Connect(function(hit)
-        local character = hit:FindFirstAncestorOfClass("Model")
-        local player = character and Players:GetPlayerFromCharacter(character)
-        local number = tonumber(part.Name)
-        if player and number then
-            progress[player] = math.max(progress[player] or 0, number)
-        end
-    end)
-end
-
 for _, part in ipairs(folder:GetChildren()) do
-    if part:IsA("BasePart") then connectCheckpoint(part) end
+    if part:IsA("BasePart") then
+        part.Touched:Connect(function(hit)
+            local character = hit:FindFirstAncestorOfClass("Model")
+            local player = character and Players:GetPlayerFromCharacter(character)
+            local stage = tonumber(part.Name)
+            if player and stage then
+                progress[player] = math.max(progress[player] or 0, stage)
+            end
+        end)
+    end
 end
 
 Players.PlayerAdded:Connect(function(player)
@@ -142,8 +159,8 @@ end)
 Players.PlayerRemoving:Connect(function(player)
     progress[player] = nil
 end)`},
-{id:'speed',name:'Speed Pad',cat:'Obby',desc:'Temporarily boosts a player when they touch a speed pad. Put inside the pad Part.',code:`local pad = script.Parent
-local boostSpeed = 28
+{id:'speedpad',name:'Temporary Speed Pad',category:'Obby',desc:'Temporarily increases movement speed when a player touches a pad. Place inside the pad Part.',code:`local pad = script.Parent
+local boostedSpeed = 26
 local normalSpeed = 16
 local cooldown = {}
 
@@ -153,48 +170,51 @@ pad.Touched:Connect(function(hit)
     if not humanoid or cooldown[character] then return end
 
     cooldown[character] = true
-    humanoid.WalkSpeed = boostSpeed
+    humanoid.WalkSpeed = boostedSpeed
     task.wait(3)
-    if humanoid.Parent then humanoid.WalkSpeed = normalSpeed end
+
+    if humanoid.Parent then
+        humanoid.WalkSpeed = normalSpeed
+    end
     task.wait(1)
     cooldown[character] = nil
 end)`},
-{id:'round',name:'Round Countdown',cat:'Core',desc:'A simple server-side countdown you can connect to your own round-based game. Put in ServerScriptService.',code:`local Players = game:GetService("Players")
-local INTERMISSION = 15
+{id:'rounds',name:'Round Countdown',category:'Core',desc:'A basic timed round loop for your own multiplayer experience. Place in ServerScriptService.',code:`local INTERMISSION = 15
 local ROUND_LENGTH = 120
 
 while true do
-    for timeLeft = INTERMISSION, 0, -1 do
-        print("Round starts in:", timeLeft)
+    for seconds = INTERMISSION, 0, -1 do
+        print("Round starts in:", seconds)
         task.wait(1)
     end
 
     print("Round started!")
-    for timeLeft = ROUND_LENGTH, 0, -1 do
-        print("Time left:", timeLeft)
+    for seconds = ROUND_LENGTH, 0, -1 do
+        print("Round time left:", seconds)
         task.wait(1)
     end
 
     print("Round ended!")
 end`},
-{id:'door',name:'Interactive Door',cat:'Roleplay',desc:'A simple proximity prompt door for a building. Put this Script inside the door Part.',code:`local door = script.Parent
+{id:'door',name:'Proximity Prompt Door',category:'Roleplay',desc:'Adds an interactable prompt to a door Part. Place this Script inside the door Part.',code:`local door = script.Parent
+
 local prompt = Instance.new("ProximityPrompt")
 prompt.ActionText = "Open"
 prompt.ObjectText = "Door"
 prompt.HoldDuration = 0
 prompt.Parent = door
 
-local open = false
+local isOpen = false
 local closedCFrame = door.CFrame
 local openCFrame = closedCFrame * CFrame.new(0, 0, -4)
 
 prompt.Triggered:Connect(function()
-    open = not open
-    door.CanCollide = not open
-    door.CFrame = open and openCFrame or closedCFrame
-    prompt.ActionText = open and "Close" or "Open"
+    isOpen = not isOpen
+    door.CanCollide = not isOpen
+    door.CFrame = isOpen and openCFrame or closedCFrame
+    prompt.ActionText = isOpen and "Close" or "Open"
 end)`},
-{id:'flashlight',name:'Flashlight Tool Setup',cat:'Horror',desc:'Basic local flashlight toggle. Create a Tool named Flashlight with a Part named Handle and a LocalScript inside the Tool.',code:`local tool = script.Parent
+{id:'flashlight',name:'Flashlight Tool',category:'Horror',desc:'A simple local flashlight toggle. Create a Tool with a Part named Handle and put this LocalScript inside it.',code:`local tool = script.Parent
 local light
 
 tool.Equipped:Connect(function()
@@ -208,42 +228,52 @@ tool.Equipped:Connect(function()
 end)
 
 tool.Activated:Connect(function()
-    if light then light.Enabled = not light.Enabled end
+    if light then
+        light.Enabled = not light.Enabled
+    end
 end)
 
 tool.Unequipped:Connect(function()
-    if light then light:Destroy(); light = nil end
+    if light then
+        light:Destroy()
+        light = nil
+    end
 end)`},
-{id:'button',name:'Screen Button Example',cat:'UI',desc:'Connect a TextButton click to an action. Put this LocalScript inside your TextButton.',code:`local button = script.Parent
+{id:'uibutton',name:'Text Button Interaction',category:'UI',desc:'Changes a TextButton label when clicked. Put this LocalScript inside a TextButton.',code:`local button = script.Parent
 
 button.Activated:Connect(function()
     button.Text = "Clicked!"
     button.AutoButtonColor = false
+
     task.wait(1)
+
     button.Text = "Press Me"
     button.AutoButtonColor = true
 end)`}
 ];
-let favorites=JSON.parse(localStorage.getItem('rl_favs')||'[]');
-let profile=localStorage.getItem('rl_profile')||'Guest Creator';
-const $=id=>document.getElementById(id);
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent=({home:'Overview',games:'Game library',scripts:'Script library',saved:'My favorites',account:'My profile'})[page];if(page==='saved')renderSaved();window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function gameCard(g){return `<article class="card game"><div class="gameicon">${g[0]}</div><h3>${g[1]}</h3><p>${g[3]}</p><span class="tag">${g[2]}</span><button class="btn" style="display:block;margin-top:13px" onclick="findScripts('${g[2]}')">Related scripts →</button></article>`}
-function renderGames(){let q=$('gamesearch').value.toLowerCase(),f=$('gamefilter').value;let list=games.filter(g=>(f==='all'||g[2]===f)&&(g[1]+' '+g[2]+' '+g[3]).toLowerCase().includes(q));$('allgames').innerHTML=list.map(gameCard).join('')||'<div class="empty">No game ideas match that search.</div>'}
-function findScripts(cat){$('scriptfilter').value=['Obby','Simulator','Horror','Roleplay'].includes(cat)?cat:'all';go('scripts');renderScripts()}
-function scriptCard(s){let saved=favorites.includes(s.id);return `<article class="card" style="margin-bottom:12px"><div class="scriptrow"><div><h3>${s.name}</h3><p>${s.desc}</p><span class="tag">${s.cat}</span><span class="tag">Roblox Lua</span></div><div class="scriptactions"><button class="btn" onclick="toggleFav('${s.id}')">${saved?'★ Saved':'☆ Save'}</button><button class="btn primary" onclick="copyCode('${s.id}')">Copy code</button></div></div><details style="margin-top:13px"><summary style="color:#9fb8e8;cursor:pointer;font-size:13px">View script code</summary><pre class="code" id="code-${s.id}">${escapeHtml(s.code)}</pre></details></article>`}
-function escapeHtml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
-function renderScripts(){let q=$('scriptsearch').value.toLowerCase(),f=$('scriptfilter').value;let list=scripts.filter(s=>(f==='all'||s.cat===f)&&(s.name+' '+s.desc+' '+s.cat).toLowerCase().includes(q));$('scriptlist').innerHTML=list.map(scriptCard).join('')||'<div class="empty">No scripts found. Try another search.</div>'}
-function renderSaved(){let list=scripts.filter(s=>favorites.includes(s.id));$('savedlist').innerHTML=list.length?list.map(scriptCard).join(''):'<div class="empty">No favorites yet. Open the Script Library and press ☆ Save on a script.</div>'}
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('rl_favs',JSON.stringify(favorites));$('favcount').textContent=favorites.length;renderScripts();if($('saved').classList.contains('active'))renderSaved();toast(favorites.includes(id)?'Added to favorites':'Removed from favorites')}
-async function copyCode(id){let s=scripts.find(x=>x.id===id);try{await navigator.clipboard.writeText(s.code);toast('Script copied! Paste it into Roblox Studio.')}catch(e){toast('Clipboard unavailable — open View script code to copy manually.')}}
-function saveProfile(){let v=$('displayname').value.trim();if(!v){toast('Enter a display name first');return}profile=v;localStorage.setItem('rl_profile',profile);updateProfile();toast('Profile saved on this device')}
-function updateProfile(){let initial=profile.trim().charAt(0).toUpperCase()||'G';$('topname').textContent=profile;$('profilename').textContent=profile;$('avatar').textContent=initial;$('bigavatar').textContent=initial;$('displayname').value=profile}
-$('homegames').innerHTML=games.slice(0,6).map(gameCard).join('');$('gamecount').textContent=games.length;$('scriptcount').textContent=scripts.length;$('favcount').textContent=favorites.length;updateProfile();renderGames();renderScripts();
+let favorites=JSON.parse(localStorage.getItem('ry_favorites')||'[]');
+let creator=localStorage.getItem('ry_creator')||'Guest Creator';
+const byId=id=>document.getElementById(id);
+function notify(message){const t=byId('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));byId('crumb').textContent=page.toUpperCase();if(page==='favorites')renderFavorites();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+function cardMarkup(g){return `<article class="card game-card"><div class="game-icon">${g[0]}</div><h3>${g[1]}</h3><p>${g[3]}</p><span class="tag">${g[2]}</span><br><button class="btn" onclick="related('${g[2]}')">Explore resources →</button></article>`}
+function renderGames(){const q=byId('gameSearch').value.toLowerCase(),cat=byId('gameCategory').value;const items=gameData.filter(g=>(cat==='all'||g[2]===cat)&&(g[1]+' '+g[2]+' '+g[3]).toLowerCase().includes(q));byId('gameGrid').innerHTML=items.map(cardMarkup).join('')||'<div class="empty">No matching game ideas. Try a different search.</div>'}
+function related(cat){byId('scriptCategory').value=['Obby','Simulator','Roleplay','Horror'].includes(cat)?cat:'all';navigate('scripts');renderScripts()}
+function escapeText(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function scriptMarkup(s){const saved=favorites.includes(s.id);return `<article class="card script-card"><div class="script-top"><div><h3>${s.name}</h3><p>${s.desc}</p><div class="script-meta"><span class="tag">${s.category}</span><span class="tag">ROBLOX LUA</span></div></div><div class="actions"><button class="btn" onclick="toggleFavorite('${s.id}')">${saved?'★ Saved':'☆ Save'}</button><button class="btn primary" onclick="copyScript('${s.id}')">Copy code</button></div></div><details><summary>View script code</summary><pre class="code">${escapeText(s.code)}</pre></details></article>`}
+function renderScripts(){const q=byId('scriptSearch').value.toLowerCase(),cat=byId('scriptCategory').value;const items=scriptData.filter(s=>(cat==='all'||s.category===cat)&&(s.name+' '+s.desc+' '+s.category).toLowerCase().includes(q));byId('scriptGrid').innerHTML=items.map(scriptMarkup).join('')||'<div class="empty">No scripts match that search.</div>'}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('ry_favorites',JSON.stringify(favorites));updateCounts();renderScripts();if(byId('favorites').classList.contains('active'))renderFavorites();notify(favorites.includes(id)?'Saved to your favorites':'Removed from favorites')}
+function renderFavorites(){const items=scriptData.filter(s=>favorites.includes(s.id));byId('favoriteGrid').innerHTML=items.length?items.map(scriptMarkup).join(''):'<div class="empty">No saved scripts yet.<br><br>Visit the Script Library and tap ☆ Save on any script.</div>'}
+async function copyScript(id){const s=scriptData.find(x=>x.id===id);try{await navigator.clipboard.writeText(s.code);notify('Copied! Paste the code into Roblox Studio.')}catch(e){notify('Clipboard blocked. Open View script code and copy manually.')}}
+function updateCounts(){byId('favoriteTotal').textContent=favorites.length}
+function updateProfile(){const initial=(creator.trim()[0]||'G').toUpperCase();byId('topName').textContent=creator;byId('profileName').textContent=creator;byId('topAvatar').textContent=initial;byId('largeAvatar').textContent=initial;byId('displayName').value=creator}
+function saveProfile(){const value=byId('displayName').value.trim();if(!value){notify('Enter a display name first');return}creator=value;localStorage.setItem('ry_creator',creator);updateProfile();notify('Profile saved on this device')}
+byId('featuredGames').innerHTML=gameData.slice(0,6).map(cardMarkup).join('');
+byId('gameTotal').textContent=gameData.length;byId('scriptTotal').textContent=scriptData.length;updateCounts();updateProfile();renderGames();renderScripts();
 </script>
-</body></html>'''
-path = Path("/mnt/data/roblox_lab_ultimate.html")
+</body>
+</html>'''
+path = Path("/mnt/data/index.html")
 path.write_text(html, encoding="utf-8")
-print(f"Created {path} ({path.stat().st_size:,} bytes)")
+print(f"Created {path} — {path.stat().st_size:,} bytes")
