@@ -1,52 +1,249 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b20"><meta name="description" content="FREEBLOX SCRIPTS — a Roblox Studio creator script directory and learning hub.">
-<title>FREEBLOX SCRIPTS</title>
+<title>ROBLOX LAB — Studio Script Library</title>
 <style>
-:root{--bg:#0b0814;--panel:#151027;--panel2:#1d1634;--line:#30244d;--text:#f6f1ff;--muted:#aaa0c1;--purple:#9b5cff;--pink:#ed5bce;--cyan:#62e7ff;--good:#75e0a1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#38205d 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--cyan);text-decoration:none}button,input,select{font:inherit}.wrap{max-width:1200px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 26px}.brand{font-size:23px;font-weight:950;letter-spacing:1px}.brand span{color:var(--purple)}.nav{display:flex;gap:9px;flex-wrap:wrap}.btn,.nav a{border:1px solid var(--line);background:#171128;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer}.btn:hover,.nav a:hover{border-color:var(--purple);background:#24183e}.hero{padding:35px 0 25px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.04;margin:10px 0;background:linear-gradient(90deg,#fff,#c9a6ff 55%,#ef83df);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:690px;color:var(--muted);font-size:17px}.notice{border:1px solid #684b9b;background:#1b1230;padding:14px 16px;border-radius:14px;color:#d8c9f3;margin:20px 0}.notice b{color:#fff}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 16px;min-width:130px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted)}.toolbar{display:grid;grid-template-columns:1fr 220px auto;gap:10px;margin:24px 0 16px}.field{width:100%;padding:13px 14px;border:1px solid var(--line);background:#120d20;color:var(--text);border-radius:12px;outline:none}.field:focus{border-color:var(--purple)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.game{background:linear-gradient(150deg,#1c1530,#110d1e);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between;transition:.15s}.game:hover{transform:translateY(-3px);border-color:#8954d7}.game h3{font-size:16px;margin:0 0 7px}.tag{font-size:11px;color:#d4baff;background:#33204f;border-radius:30px;padding:4px 8px;display:inline-block}.gamefoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.open{color:var(--cyan);font-weight:750;background:none;border:0;cursor:pointer;padding:0}.star{border:0;background:none;color:#84799c;font-size:20px;cursor:pointer}.star.on{color:#ffd66b}.script-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.script{border:1px solid var(--line);border-radius:15px;padding:17px;background:var(--panel)}.script h3{margin:0 0 5px}.script p{color:var(--muted);margin:6px 0 14px}.script .btn{padding:8px 11px}.pill{font-size:11px;color:var(--good);border:1px solid #315e4a;padding:3px 8px;border-radius:20px}.footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;color:var(--muted);font-size:13px}.modal{position:fixed;inset:0;background:#05030bdc;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.dialog{width:min(760px,100%);max-height:88vh;overflow:auto;background:#130e22;border:1px solid #59417e;border-radius:20px;padding:23px;box-shadow:0 20px 80px #0009}.dialogtop{display:flex;justify-content:space-between;gap:15px}.dialog h2{margin:0}.x{border:0;background:#2b2041;color:white;border-radius:9px;padding:7px 11px;cursor:pointer;height:36px}.codebox{background:#090711;border:1px solid #302647;border-radius:12px;padding:14px;white-space:pre-wrap;overflow:auto;color:#d9caff;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:330px}.steps{color:var(--muted);padding-left:20px}.empty{padding:25px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);text-align:center;grid-column:1/-1}.hide{display:none!important}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.script-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.wrap{padding:16px}.top{align-items:flex-start;flex-direction:column}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.script-grid{grid-template-columns:1fr}.hero{padding-top:20px}.game{min-height:135px}}@media(max-width:380px){.grid{grid-template-columns:1fr}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand">FREE<span>BLOX</span> SCRIPTS</div><nav class="nav"><a href="#games">Games</a><a href="#library">Studio scripts</a><a href="#how">How to use</a><a href="https://github.com/ryumekmike8-ops/freeblox-scripts" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
-<section class="hero"><div class="eyebrow">ROBLOX STUDIO SCRIPT DIRECTORY</div><h1>Find your next<br>creator script.</h1><p>Browse Roblox experiences, explore creator resources, and copy useful Lua examples for projects you own or have permission to edit.</p>
-<div class="notice"><b>Creator-safe directory:</b> Scripts here are for Roblox Studio projects you own or are authorized to edit. This site does not provide executors, exploit scripts, cheats, or tools for interfering with other people's games.</div>
-<div class="stats"><div class="stat"><strong id="gameCount">110</strong><small>game directory entries</small></div><div class="stat"><strong>6</strong><small>starter Studio scripts</small></div><div class="stat"><strong>100%</strong><small>free to browse</small></div></div></section>
-<section id="games"><div class="section-head"><div><div class="eyebrow">EXPLORE</div><h2>Game directory</h2></div><span class="muted" id="resultCount">110 games</span></div>
-<div class="toolbar"><input class="field" id="search" placeholder="Search games..." aria-label="Search games"><select class="field" id="category"><option value="all">All categories</option><option>Popular</option><option>Horror</option><option>Fighting & Action</option><option>Racing & Driving</option><option>Roleplay & Life Sim</option><option>Obby & Simulator</option><option>Other Famous Games</option></select><button class="btn" id="favoritesOnly">☆ Favorites</button></div><div class="grid" id="gamesGrid"></div></section>
-<section id="library"><div class="section-head"><div><div class="eyebrow">CREATOR TOOLKIT</div><h2>Roblox Studio scripts</h2></div><span class="pill">For your own experiences</span></div><p class="muted">Select a script to preview its Lua code, copy it, or download it as a .lua file.</p><div class="script-grid" id="scriptGrid"></div></section>
-<section id="how"><div class="section-head"><div><div class="eyebrow">QUICK START</div><h2>How to use a script</h2></div></div><div class="notice"><ol class="steps"><li>Open Roblox Studio and open an experience you own or are allowed to edit.</li><li>In Explorer, choose the correct place for the script (for example, ServerScriptService for server logic or StarterPlayerScripts for a LocalScript).</li><li>Insert a Script or LocalScript as specified, paste the code, and test using Studio's Play button.</li><li>Read the notes in each script preview and customize names or values to fit your project.</li></ol></div></section>
-<footer class="footer">FREEBLOX SCRIPTS is an independent fan-made directory and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Game names belong to their respective owners. <br><br><a href="https://github.com/ryumekmike8-ops/freeblox-scripts" target="_blank" rel="noopener">View this website's GitHub repository</a></footer>
-</div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div class="dialogtop"><div><div class="eyebrow" id="modalCat">GAME DIRECTORY</div><h2 id="modalTitle">Game</h2></div><button class="x" id="closeModal" aria-label="Close">✕</button></div><p class="muted">This listing is a directory page for creator resources related to this experience. Only use Studio scripts in places you own or have permission to edit.</p><div class="notice"><b>Script listings:</b> No game-specific creator submissions have been published here yet. Browse the general Studio script toolkit below for reusable examples.</div><button class="btn" id="goLibrary">Browse Studio scripts ↓</button></div></div>
-<div class="modal" id="scriptModal" role="dialog" aria-modal="true" aria-labelledby="scriptTitle"><div class="dialog"><div class="dialogtop"><div><div class="eyebrow" id="scriptCat">STUDIO SCRIPT</div><h2 id="scriptTitle">Script</h2></div><button class="x" id="closeScript" aria-label="Close">✕</button></div><p class="muted" id="scriptDesc"></p><div class="notice" id="scriptInstall"></div><pre class="codebox" id="scriptCode"></pre><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px"><button class="btn" id="copyCode">Copy code</button><button class="btn" id="downloadCode">Download .lua</button></div><p class="muted" style="font-size:12px">Test and adapt scripts in Roblox Studio before publishing.</p></div></div>
+:root{--bg:#080b13;--panel:#111827;--panel2:#151f31;--line:#263449;--text:#eef4ff;--muted:#91a2bb;--blue:#5b8cff;--cyan:#48d9e8;--purple:#9b7bff;--green:#4adea2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a2850 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:250px;background:#0b111d;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{font-weight:950;letter-spacing:1.5px;font-size:21px;padding:5px 12px 27px}.brand span{color:var(--cyan)}.navlabel{color:#64748b;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:15px 12px 7px}.nav button{display:flex;gap:12px;align-items:center;width:100%;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#9eacc2;text-align:left;margin:3px 0}.nav button:hover,.nav button.active{background:#18243a;color:white}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:20px;text-align:center}.sidefoot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px}.main{margin-left:250px;width:calc(100% - 250px);padding:26px 34px 60px;max-width:1600px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.crumb{color:var(--muted);font-size:13px}.profile{display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:900}.btn{border:1px solid var(--line);background:#172238;color:white;border-radius:10px;padding:10px 14px;font-weight:700}.btn:hover{border-color:var(--blue);transform:translateY(-1px)}.primary{background:linear-gradient(100deg,#477cff,#785eff);border:0}.ghost{background:transparent}.hero{border:1px solid #2b4267;border-radius:20px;padding:34px;background:linear-gradient(110deg,#172b4b,#172039 58%,#24204b);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:8%;top:-65px;font-size:260px;color:#ffffff09}.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:12px 0;max-width:650px}.hero p{color:#b6c4dc;max-width:600px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 30px}.stat,.card,.panel{background:linear-gradient(145deg,#121d2e,#101827);border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{font-size:24px;display:block}.stat span,.muted{color:var(--muted);font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:21px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{position:relative;overflow:hidden;min-height:170px;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#5476b8}.gameicon{font-size:32px;width:56px;height:56px;display:grid;place-items:center;border-radius:15px;background:#1d2c48;margin-bottom:13px}.game h3{margin:0 0 4px}.game p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;border:1px solid #31435e;border-radius:99px;padding:3px 8px;color:#a9bddb;font-size:10px;margin:10px 5px 0 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.search{background:#101a2a;border:1px solid var(--line);border-radius:10px;color:white;padding:11px 13px;min-width:230px;flex:1}.select{background:#101a2a;border:1px solid var(--line);border-radius:10px;color:white;padding:10px}.scriptrow{display:flex;justify-content:space-between;gap:14px;align-items:center}.scriptrow h3{margin:0}.scriptrow p{margin:3px 0;color:var(--muted);font-size:12px}.scriptactions{display:flex;gap:8px;flex-shrink:0}.code{white-space:pre-wrap;overflow:auto;background:#080d16;border:1px solid #263449;border-radius:12px;padding:16px;color:#b9d8ff;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:330px;margin:14px 0}.hidden{display:none!important}.page{display:none}.page.active{display:block}.empty{padding:45px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.profilebox{max-width:600px}.field{display:block;margin:15px 0 6px;color:#b8c6da;font-size:13px}.fieldinput{width:100%;padding:12px;background:#0b1321;border:1px solid var(--line);border-radius:9px;color:white}.notice{border:1px solid #65512b;background:#2b2415;color:#e9d5a5;padding:12px;border-radius:10px;font-size:12px;margin-top:15px}.toast{position:fixed;bottom:22px;right:22px;background:#182b3d;border:1px solid #3b6a78;padding:12px 17px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.2s;z-index:10}.toast.show{opacity:1;transform:none}.footer{margin-top:45px;color:#60718a;font-size:11px;text-align:center}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:22px}}
+@media(max-width:700px){.sidebar{position:static;width:100%;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.shell{display:block}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.main{margin:0;width:100%;padding:17px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:24px}.top{align-items:flex-start}.scriptrow{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand">ROBLOX <span>LAB</span></div>
+ <div class="navlabel">Workspace</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+  <button data-page="games"><span class="ico">▦</span>Game library</button>
+  <button data-page="scripts"><span class="ico">⌘</span>Script library</button>
+  <button data-page="saved"><span class="ico">☆</span>My favorites</button>
+  <button data-page="account"><span class="ico">◉</span>My profile</button>
+ </nav>
+ <div class="sidefoot"><b style="color:#dce8ff">STUDIO BUILDER</b><br>Resources for creating your own Roblox experiences.<br><br><span style="color:var(--green)">●</span> Local demo mode</div>
+</aside>
+<main class="main">
+ <div class="top"><div class="crumb">ROBLOX LAB <span style="color:#52637e">/</span> <span id="crumb">Overview</span></div><div class="profile"><div class="avatar" id="avatar">G</div><span id="topname">Guest Creator</span></div></div>
+
+ <section class="page active" id="home">
+  <div class="hero"><div class="eyebrow">YOUR CREATOR WORKSPACE</div><h1>Build bigger.<br><span style="color:var(--cyan)">Create anything.</span></h1><p>Explore game ideas, discover starter scripts, and organize the tools you use to build your next Roblox experience.</p><div class="hero-actions"><button class="btn primary" onclick="go('games')">Explore game library →</button><button class="btn ghost" onclick="go('scripts')">Browse scripts</button></div></div>
+  <div class="stats"><div class="stat"><strong id="gamecount">12</strong><span>GAME CATEGORIES</span></div><div class="stat"><strong id="scriptcount">8</strong><span>STARTER SCRIPTS</span></div><div class="stat"><strong id="favcount">0</strong><span>SAVED FAVORITES</span></div></div>
+  <div class="sectionhead"><div><div class="eyebrow">PICK YOUR NEXT PROJECT</div><h2>Popular game ideas</h2></div><button class="btn" onclick="go('games')">View all →</button></div>
+  <div class="grid" id="homegames"></div>
+ </section>
+
+ <section class="page" id="games">
+  <div class="sectionhead"><div><div class="eyebrow">DISCOVER</div><h2>Game library</h2><div class="muted">Choose a genre to explore ideas and matching starter scripts.</div></div></div>
+  <div class="toolbar"><input class="search" id="gamesearch" placeholder="Search game genres..." oninput="renderGames()"><select class="select" id="gamefilter" onchange="renderGames()"><option value="all">All genres</option><option>Adventure</option><option>Simulator</option><option>Roleplay</option><option>Challenge</option><option>Horror</option><option>Combat</option></select></div>
+  <div class="grid" id="allgames"></div>
+ </section>
+
+ <section class="page" id="scripts">
+  <div class="sectionhead"><div><div class="eyebrow">ROBLOX STUDIO RESOURCES</div><h2>Script library</h2><div class="muted">Starter code for experiences you own or are authorized to edit.</div></div></div>
+  <div class="toolbar"><input class="search" id="scriptsearch" placeholder="Search scripts..." oninput="renderScripts()"><select class="select" id="scriptfilter" onchange="renderScripts()"><option value="all">All categories</option><option>Obby</option><option>Simulator</option><option>UI</option><option>Horror</option><option>Roleplay</option><option>Core</option></select></div>
+  <div id="scriptlist"></div>
+ </section>
+
+ <section class="page" id="saved">
+  <div class="sectionhead"><div><div class="eyebrow">YOUR COLLECTION</div><h2>My favorites</h2><div class="muted">Scripts you have saved on this device.</div></div></div>
+  <div id="savedlist"></div>
+ </section>
+
+ <section class="page" id="account">
+  <div class="sectionhead"><div><div class="eyebrow">CREATOR SETTINGS</div><h2>My profile</h2></div></div>
+  <div class="panel profilebox"><div style="display:flex;gap:15px;align-items:center"><div class="avatar" style="width:58px;height:58px;font-size:23px" id="bigavatar">G</div><div><h3 style="margin:0" id="profilename">Guest Creator</h3><span class="muted">Local demo profile</span></div></div>
+   <label class="field" for="displayname">Display name</label><input class="fieldinput" id="displayname" maxlength="24" placeholder="Enter a creator name">
+   <button class="btn primary" style="margin-top:14px" onclick="saveProfile()">Save profile</button>
+   <div class="notice"><b>About sign-in:</b> This demo saves a display name and favorites only in this browser. It does not collect passwords, send email, or create a real online account. Real sign-in requires a secure authentication service and backend.</div>
+  </div>
+ </section>
+ <div class="footer">ROBLOX LAB • Independent fan-made creator resource • Not affiliated with Roblox Corporation.<br>Use scripts only in your own experiences or places where you have permission.</div>
+</main>
+</div><div class="toast" id="toast"></div>
 <script>
 const games=[
-['Adopt Me!','Popular'],['Brookhaven RP','Popular'],['Blox Fruits','Popular'],['Murder Mystery 2','Popular'],['Tower of Hell','Popular'],['Pet Simulator 99','Popular'],['Doors','Popular'],['Arsenal','Popular'],['Jailbreak','Popular'],['MeepCity','Popular'],['Royale High','Popular'],['BedWars','Popular'],['Piggy','Popular'],['Natural Disaster Survival','Popular'],['Evade','Popular'],['Blade Ball','Popular'],['Welcome to Bloxburg','Popular'],['Flee the Facility','Popular'],['Build A Boat for Treasure','Popular'],['Work at a Pizza Place','Popular'],['Shindo Life','Popular'],['Anime Adventures','Popular'],['Catalog Avatar Creator','Popular'],['Please Donate','Popular'],['Restaurant Tycoon 2','Popular'],
-['The Mimic','Horror'],['Apeirophobia','Horror'],['Pressure','Horror'],['DOORS','Horror'],['Specter 2','Horror'],['The Rake REMASTERED','Horror'],['3008','Horror'],['Identity Fraud','Horror'],['Short Creepy Stories','Horror'],['Dead Silence','Horror'],['The Intruder','Horror'],['Rainbow Friends','Horror'],['The Maze','Horror'],['Forgotten Memories','Horror'],['Geisha','Horror'],
-['Combat Warriors','Fighting & Action'],['Untitled Boxing Game','Fighting & Action'],['Strongest Battlegrounds','Fighting & Action'],['Project Slayers','Fighting & Action'],['Anime Fighting Simulator','Fighting & Action'],['Jujutsu Shenanigans','Fighting & Action'],['Heroes Battlegrounds','Fighting & Action'],['All Star Tower Defense','Fighting & Action'],['Anime Defenders','Fighting & Action'],['World Zero','Fighting & Action'],['Dungeon Quest','Fighting & Action'],['King Legacy','Fighting & Action'],['Grand Piece Online','Fighting & Action'],['Type Soul','Fighting & Action'],['Dragon Adventures','Fighting & Action'],
-['Driving Empire','Racing & Driving'],['Vehicle Legends','Racing & Driving'],['Car Crushers 2','Racing & Driving'],['Midnight Racing: Tokyo','Racing & Driving'],['Ultimate Driving','Racing & Driving'],['Southwest Florida','Racing & Driving'],['Greenville','Racing & Driving'],['Drive World','Racing & Driving'],['Taxi Boss','Racing & Driving'],['Speed Run 4','Racing & Driving'],
-['Berry Avenue','Roleplay & Life Sim'],['Livetopia','Roleplay & Life Sim'],['RoCitizens','Roleplay & Life Sim'],['Emergency Response: Liberty County','Roleplay & Life Sim'],['Da Hood','Roleplay & Life Sim'],['Club Roblox','Roleplay & Life Sim'],['Family Paradise','Roleplay & Life Sim'],['Work at a Hotel','Roleplay & Life Sim'],['High School Life','Roleplay & Life Sim'],['Livetopia RP','Roleplay & Life Sim'],
-['Pet Simulator X','Obby & Simulator'],['Bee Swarm Simulator','Obby & Simulator'],['Mining Simulator 2','Obby & Simulator'],['Anime Champions Simulator','Obby & Simulator'],['Muscle Legends','Obby & Simulator'],['Ninja Legends','Obby & Simulator'],['Bubble Gum Simulator','Obby & Simulator'],['Weight Lifting Simulator','Obby & Simulator'],['Mega Easy Obby','Obby & Simulator'],['Barry’s Prison Run','Obby & Simulator'],['Obby but You’re on a Bike','Obby & Simulator'],['Tower of Jump','Obby & Simulator'],['Sonic Speed Simulator','Obby & Simulator'],['Clicker Simulator','Obby & Simulator'],['Treasure Hunt Simulator','Obby & Simulator'],
-['Theme Park Tycoon 2','Other Famous Games'],['Theme Park Tycoon','Other Famous Games'],['Restaurant Tycoon','Other Famous Games'],['Lumber Tycoon 2','Other Famous Games'],['Mining Simulator','Other Famous Games'],['Fisch','Other Famous Games'],['Fishing Simulator','Other Famous Games'],['Islands','Other Famous Games'],['SkyWars','Other Famous Games'],['Super Bomb Survival','Other Famous Games'],['Epic Minigames','Other Famous Games'],['Hide and Seek Extreme','Other Famous Games'],['Breaking Point','Other Famous Games'],['Survive the Killer!','Other Famous Games'],['Wacky Wizards','Other Famous Games'],['Slap Battles','Other Famous Games'],['Regretevator','Other Famous Games'],['Pls Donate','Other Famous Games'],['Work at a Pizza Place Classic','Other Famous Games'],['Natural Disaster Survival 2','Other Famous Games']
+ ['🏃','Obby','Challenge','Build obstacle courses with checkpoints, moving platforms, and timed runs.'],
+ ['🪙','Simulator','Simulator','Create collection loops, upgrades, pets, and progression systems.'],
+ ['🏫','School Roleplay','Roleplay','Design classrooms, interactive doors, schedules, and social spaces.'],
+ ['🏙️','City Roleplay','Roleplay','Build a town with homes, shops, vehicles, and jobs.'],
+ ['👻','Horror','Horror','Create suspenseful maps, atmosphere, puzzles, and escape objectives.'],
+ ['⚔️','Arena Battler','Combat','Make fair player-versus-player arenas and round systems.'],
+ ['🏝️','Survival Island','Adventure','Explore an island, gather resources, and build a safe base.'],
+ ['🐾','Pet World','Simulator','Create a pet collection and care experience.'],
+ ['🚗','Racing','Challenge','Build tracks, lap checkpoints, and race countdowns.'],
+ ['🧱','Tycoon','Simulator','Design a build-and-earn tycoon with unlockable stations.'],
+ ['🗺️','Adventure Quest','Adventure','Create quests, NPC dialogue, and explorable worlds.'],
+ ['🎭','Hangout','Roleplay','Make a social space with emotes, minigames, and custom areas.']
 ];
 const scripts=[
-{id:'coin',name:'Coin Collection System',cat:'Simulator',desc:'Awards a player coins when they touch a collectible part. Put this Script inside the coin Part in your own experience.',install:'Insert a Part named Coin, then put a normal Script inside that Part. Create leaderstats automatically.',code:`local coin = script.Parent\nlocal VALUE = 1\nlocal debounce = {}\n\ncoin.Touched:Connect(function(hit)\n    local character = hit.Parent\n    local player = game.Players:GetPlayerFromCharacter(character)\n    if not player or debounce[player] then return end\n    debounce[player] = true\n\n    local stats = player:FindFirstChild("leaderstats")\n    local coins = stats and stats:FindFirstChild("Coins")\n    if coins then coins.Value += VALUE end\n\n    coin.Transparency = 1\n    coin.CanTouch = false\n    task.wait(3)\n    coin.Transparency = 0\n    coin.CanTouch = true\n    debounce[player] = nil\nend)`},
-{id:'checkpoint',name:'Obby Checkpoint',cat:'Obby',desc:'Saves the latest checkpoint during the current server session and respawns the player there.',install:'Put this Script in ServerScriptService. Add checkpoint Parts named Checkpoint1, Checkpoint2, etc. in Workspace.',code:`local Players = game:GetService("Players")\nlocal checkpoints = workspace:WaitForChild("Checkpoints")\nlocal saved = {}\n\nfor _, checkpoint in ipairs(checkpoints:GetChildren()) do\n    checkpoint.Touched:Connect(function(hit)\n        local player = Players:GetPlayerFromCharacter(hit.Parent)\n        if player then saved[player] = checkpoint end\n    end)\nend\n\nPlayers.PlayerAdded:Connect(function(player)\n    player.CharacterAdded:Connect(function(character)\n        task.wait(0.15)\n        local checkpoint = saved[player]\n        if checkpoint and character:FindFirstChild("HumanoidRootPart") then\n            character:PivotTo(checkpoint.CFrame + Vector3.new(0, 4, 0))\n        end\n    end)\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n    saved[player] = nil\nend)`},
-{id:'door',name:'Horror Door Trigger',cat:'Horror',desc:'Opens a door when a player gets close and closes it again after a short delay. A simple atmosphere mechanic for your own horror map.',install:'Create a Part named Door in Workspace. Put this Script in ServerScriptService and set DOOR_NAME if needed.',code:`local door = workspace:WaitForChild("Door")\nlocal TweenService = game:GetService("TweenService")\nlocal closed = door.CFrame\nlocal open = closed * CFrame.new(0, 0, -5)\nlocal busy = false\n\nlocal function moveDoor(target)\n    local tween = TweenService:Create(door, TweenInfo.new(0.7), {CFrame = target})\n    tween:Play()\n    tween.Completed:Wait()\nend\n\ndoor.Touched:Connect(function(hit)\n    if busy or not hit.Parent:FindFirstChildOfClass("Humanoid") then return end\n    busy = true\n    moveDoor(open)\n    task.wait(2)\n    moveDoor(closed)\n    busy = false\nend)`},
-{id:'sprint',name:'Sprint System',cat:'Gameplay',desc:'Hold Left Shift to sprint in your own experience. This is a LocalScript for the player.',install:'Put this LocalScript in StarterPlayer > StarterPlayerScripts.',code:`local UserInputService = game:GetService("UserInputService")\nlocal Players = game:GetService("Players")\nlocal player = Players.LocalPlayer\nlocal WALK_SPEED = 16\nlocal SPRINT_SPEED = 24\nlocal humanoid\n\nlocal function onCharacter(character)\n    humanoid = character:WaitForChild("Humanoid")\n    humanoid.WalkSpeed = WALK_SPEED\nend\n\nif player.Character then onCharacter(player.Character) end\nplayer.CharacterAdded:Connect(onCharacter)\n\nUserInputService.InputBegan:Connect(function(input, processed)\n    if processed then return end\n    if input.KeyCode == Enum.KeyCode.LeftShift and humanoid then\n        humanoid.WalkSpeed = SPRINT_SPEED\n    end\nend)\n\nUserInputService.InputEnded:Connect(function(input)\n    if input.KeyCode == Enum.KeyCode.LeftShift and humanoid then\n        humanoid.WalkSpeed = WALK_SPEED\n    end\nend)`},
-{id:'lava',name:'Lava Floor Hazard',cat:'Obby',desc:'A touch hazard that resets a character when they touch a lava part in your own obby.',install:'Put this normal Script inside the lava Part in Workspace.',code:`local lava = script.Parent\nlocal debounce = {}\n\nlava.Touched:Connect(function(hit)\n    local character = hit.Parent\n    local humanoid = character and character:FindFirstChildOfClass("Humanoid")\n    if not humanoid or debounce[character] then return end\n    debounce[character] = true\n    humanoid.Health = 0\n    task.wait(1)\n    debounce[character] = nil\nend)`},
-{id:'welcome',name:'Welcome Message',cat:'GUI',desc:'Displays a welcome message in the output when a player joins. A beginner-friendly server script.',install:'Put this normal Script in ServerScriptService.',code:`local Players = game:GetService("Players")\n\nPlayers.PlayerAdded:Connect(function(player)\n    print("Welcome to the game, " .. player.Name .. "!")\nend)`}
+{id:'coin',name:'Collectible Coin',cat:'Simulator',desc:'Award a player coins when they touch a collectible part. Place this Script inside the coin Part.',code:`local coin = script.Parent
+local amount = 1
+local collected = false
+
+coin.Touched:Connect(function(hit)
+    if collected then return end
+    local character = hit:FindFirstAncestorOfClass("Model")
+    local player = character and game.Players:GetPlayerFromCharacter(character)
+    if not player then return end
+
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local coins = leaderstats and leaderstats:FindFirstChild("Coins")
+    if not coins then return end
+
+    collected = true
+    coins.Value += amount
+    coin:Destroy()
+end)`},
+{id:'stats',name:'Player Coins Leaderstats',cat:'Core',desc:'Creates a Coins value on each player for your own experience. Put in ServerScriptService.',code:`game.Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+end)`},
+{id:'checkpoint',name:'Obby Checkpoints',cat:'Obby',desc:'Save the latest touched checkpoint during the current server session. Put in ServerScriptService; create a folder named Checkpoints in Workspace with numbered parts.',code:`local Players = game:GetService("Players")
+local folder = workspace:WaitForChild("Checkpoints")
+local progress = {}
+
+local function connectCheckpoint(part)
+    part.Touched:Connect(function(hit)
+        local character = hit:FindFirstAncestorOfClass("Model")
+        local player = character and Players:GetPlayerFromCharacter(character)
+        local number = tonumber(part.Name)
+        if player and number then
+            progress[player] = math.max(progress[player] or 0, number)
+        end
+    end)
+end
+
+for _, part in ipairs(folder:GetChildren()) do
+    if part:IsA("BasePart") then connectCheckpoint(part) end
+end
+
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        task.wait(0.2)
+        local stage = progress[player] or 0
+        local checkpoint = folder:FindFirstChild(tostring(stage))
+        if checkpoint then
+            character:PivotTo(checkpoint.CFrame + Vector3.new(0, 4, 0))
+        end
+    end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    progress[player] = nil
+end)`},
+{id:'speed',name:'Speed Pad',cat:'Obby',desc:'Temporarily boosts a player when they touch a speed pad. Put inside the pad Part.',code:`local pad = script.Parent
+local boostSpeed = 28
+local normalSpeed = 16
+local cooldown = {}
+
+pad.Touched:Connect(function(hit)
+    local character = hit:FindFirstAncestorOfClass("Model")
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    if not humanoid or cooldown[character] then return end
+
+    cooldown[character] = true
+    humanoid.WalkSpeed = boostSpeed
+    task.wait(3)
+    if humanoid.Parent then humanoid.WalkSpeed = normalSpeed end
+    task.wait(1)
+    cooldown[character] = nil
+end)`},
+{id:'round',name:'Round Countdown',cat:'Core',desc:'A simple server-side countdown you can connect to your own round-based game. Put in ServerScriptService.',code:`local Players = game:GetService("Players")
+local INTERMISSION = 15
+local ROUND_LENGTH = 120
+
+while true do
+    for timeLeft = INTERMISSION, 0, -1 do
+        print("Round starts in:", timeLeft)
+        task.wait(1)
+    end
+
+    print("Round started!")
+    for timeLeft = ROUND_LENGTH, 0, -1 do
+        print("Time left:", timeLeft)
+        task.wait(1)
+    end
+
+    print("Round ended!")
+end`},
+{id:'door',name:'Interactive Door',cat:'Roleplay',desc:'A simple proximity prompt door for a building. Put this Script inside the door Part.',code:`local door = script.Parent
+local prompt = Instance.new("ProximityPrompt")
+prompt.ActionText = "Open"
+prompt.ObjectText = "Door"
+prompt.HoldDuration = 0
+prompt.Parent = door
+
+local open = false
+local closedCFrame = door.CFrame
+local openCFrame = closedCFrame * CFrame.new(0, 0, -4)
+
+prompt.Triggered:Connect(function()
+    open = not open
+    door.CanCollide = not open
+    door.CFrame = open and openCFrame or closedCFrame
+    prompt.ActionText = open and "Close" or "Open"
+end)`},
+{id:'flashlight',name:'Flashlight Tool Setup',cat:'Horror',desc:'Basic local flashlight toggle. Create a Tool named Flashlight with a Part named Handle and a LocalScript inside the Tool.',code:`local tool = script.Parent
+local light
+
+tool.Equipped:Connect(function()
+    local handle = tool:WaitForChild("Handle")
+    light = Instance.new("SpotLight")
+    light.Brightness = 2
+    light.Range = 28
+    light.Angle = 65
+    light.Enabled = false
+    light.Parent = handle
+end)
+
+tool.Activated:Connect(function()
+    if light then light.Enabled = not light.Enabled end
+end)
+
+tool.Unequipped:Connect(function()
+    if light then light:Destroy(); light = nil end
+end)`},
+{id:'button',name:'Screen Button Example',cat:'UI',desc:'Connect a TextButton click to an action. Put this LocalScript inside your TextButton.',code:`local button = script.Parent
+
+button.Activated:Connect(function()
+    button.Text = "Clicked!"
+    button.AutoButtonColor = false
+    task.wait(1)
+    button.Text = "Press Me"
+    button.AutoButtonColor = true
+end)`}
 ];
-let favorites=JSON.parse(localStorage.getItem('freeblox-favs')||'[]'),onlyFav=false,activeScript=null;
-const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderGames(){let q=$('search').value.toLowerCase().trim(),cat=$('category').value;let list=games.filter(([n,c])=>(!q||n.toLowerCase().includes(q))&&(cat==='all'||cat===c)&&(!onlyFav||favorites.includes(n)));$('gamesGrid').innerHTML=list.length?list.map(([n,c])=>`<article class="game"><div><span class="tag">${esc(c)}</span><h3>${esc(n)}</h3><div class="muted" style="font-size:12px">Creator resources & Studio guides</div></div><div class="gamefoot"><button class="open" data-game="${esc(n)}">Open listing →</button><button class="star ${favorites.includes(n)?'on':''}" data-fav="${esc(n)}" aria-label="Favorite ${esc(n)}">${favorites.includes(n)?'★':'☆'}</button></div></article>`).join(''):'<div class="empty">No games match that search. Try another title or category.</div>';$('resultCount').textContent=`${list.length} game${list.length===1?'':'s'}`;$('gameCount').textContent=games.length;}
-function renderScripts(){$('scriptGrid').innerHTML=scripts.map(s=>`<article class="script"><div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">${esc(s.cat)}</span><span class="pill">Studio Lua</span></div><h3 style="margin-top:12px">${esc(s.name)}</h3><p>${esc(s.desc)}</p><button class="btn" data-script="${s.id}">View code</button></article>`).join('')}
-$('gamesGrid').addEventListener('click',e=>{let fav=e.target.closest('[data-fav]'),open=e.target.closest('[data-game]');if(fav){let n=fav.dataset.fav;favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];localStorage.setItem('freeblox-favs',JSON.stringify(favorites));renderGames()}else if(open){let g=games.find(x=>x[0]===open.dataset.game);$('modalTitle').textContent=g[0];$('modalCat').textContent=g[1].toUpperCase();$('modal').classList.add('show')}});
-$('scriptGrid').addEventListener('click',e=>{let b=e.target.closest('[data-script]');if(!b)return;activeScript=scripts.find(s=>s.id===b.dataset.script);$('scriptTitle').textContent=activeScript.name;$('scriptCat').textContent=activeScript.cat.toUpperCase()+' • ROBLOX STUDIO';$('scriptDesc').textContent=activeScript.desc;$('scriptInstall').textContent=activeScript.install;$('scriptCode').textContent=activeScript.code;$('scriptModal').classList.add('show')});
-$('search').addEventListener('input',renderGames);$('category').addEventListener('change',renderGames);$('favoritesOnly').addEventListener('click',()=>{onlyFav=!onlyFav;$('favoritesOnly').textContent=onlyFav?'★ Showing favorites':'☆ Favorites';renderGames()});$('closeModal').onclick=()=>$('modal').classList.remove('show');$('closeScript').onclick=()=>$('scriptModal').classList.remove('show');$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});$('scriptModal').addEventListener('click',e=>{if(e.target===$('scriptModal'))$('scriptModal').classList.remove('show')});$('goLibrary').onclick=()=>{$('modal').classList.remove('show');location.hash='library'};
-$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(activeScript.code);$('copyCode').textContent='Copied!';setTimeout(()=>$('copyCode').textContent='Copy code',1400)}catch(e){$('copyCode').textContent='Select code to copy'}};
-$('downloadCode').onclick=()=>{let blob=new Blob([activeScript.code],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=activeScript.id+'.lua';a.click();URL.revokeObjectURL(url)};
-renderGames();renderScripts();
-</script></body></html>
+let favorites=JSON.parse(localStorage.getItem('rl_favs')||'[]');
+let profile=localStorage.getItem('rl_profile')||'Guest Creator';
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent=({home:'Overview',games:'Game library',scripts:'Script library',saved:'My favorites',account:'My profile'})[page];if(page==='saved')renderSaved();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function gameCard(g){return `<article class="card game"><div class="gameicon">${g[0]}</div><h3>${g[1]}</h3><p>${g[3]}</p><span class="tag">${g[2]}</span><button class="btn" style="display:block;margin-top:13px" onclick="findScripts('${g[2]}')">Related scripts →</button></article>`}
+function renderGames(){let q=$('gamesearch').value.toLowerCase(),f=$('gamefilter').value;let list=games.filter(g=>(f==='all'||g[2]===f)&&(g[1]+' '+g[2]+' '+g[3]).toLowerCase().includes(q));$('allgames').innerHTML=list.map(gameCard).join('')||'<div class="empty">No game ideas match that search.</div>'}
+function findScripts(cat){$('scriptfilter').value=['Obby','Simulator','Horror','Roleplay'].includes(cat)?cat:'all';go('scripts');renderScripts()}
+function scriptCard(s){let saved=favorites.includes(s.id);return `<article class="card" style="margin-bottom:12px"><div class="scriptrow"><div><h3>${s.name}</h3><p>${s.desc}</p><span class="tag">${s.cat}</span><span class="tag">Roblox Lua</span></div><div class="scriptactions"><button class="btn" onclick="toggleFav('${s.id}')">${saved?'★ Saved':'☆ Save'}</button><button class="btn primary" onclick="copyCode('${s.id}')">Copy code</button></div></div><details style="margin-top:13px"><summary style="color:#9fb8e8;cursor:pointer;font-size:13px">View script code</summary><pre class="code" id="code-${s.id}">${escapeHtml(s.code)}</pre></details></article>`}
+function escapeHtml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function renderScripts(){let q=$('scriptsearch').value.toLowerCase(),f=$('scriptfilter').value;let list=scripts.filter(s=>(f==='all'||s.cat===f)&&(s.name+' '+s.desc+' '+s.cat).toLowerCase().includes(q));$('scriptlist').innerHTML=list.map(scriptCard).join('')||'<div class="empty">No scripts found. Try another search.</div>'}
+function renderSaved(){let list=scripts.filter(s=>favorites.includes(s.id));$('savedlist').innerHTML=list.length?list.map(scriptCard).join(''):'<div class="empty">No favorites yet. Open the Script Library and press ☆ Save on a script.</div>'}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('rl_favs',JSON.stringify(favorites));$('favcount').textContent=favorites.length;renderScripts();if($('saved').classList.contains('active'))renderSaved();toast(favorites.includes(id)?'Added to favorites':'Removed from favorites')}
+async function copyCode(id){let s=scripts.find(x=>x.id===id);try{await navigator.clipboard.writeText(s.code);toast('Script copied! Paste it into Roblox Studio.')}catch(e){toast('Clipboard unavailable — open View script code to copy manually.')}}
+function saveProfile(){let v=$('displayname').value.trim();if(!v){toast('Enter a display name first');return}profile=v;localStorage.setItem('rl_profile',profile);updateProfile();toast('Profile saved on this device')}
+function updateProfile(){let initial=profile.trim().charAt(0).toUpperCase()||'G';$('topname').textContent=profile;$('profilename').textContent=profile;$('avatar').textContent=initial;$('bigavatar').textContent=initial;$('displayname').value=profile}
+$('homegames').innerHTML=games.slice(0,6).map(gameCard).join('');$('gamecount').textContent=games.length;$('scriptcount').textContent=scripts.length;$('favcount').textContent=favorites.length;updateProfile();renderGames();renderScripts();
+</script>
+</body></html>'''
+path = Path("/mnt/data/roblox_lab_ultimate.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
